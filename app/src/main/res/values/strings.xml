@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Syllent Tuya App</string>
+    <string name="btn_login">Login Tuya</string>
+    <string name="btn_pairing">Pareamento BizBundle</string>
+    <string name="login_title">Login Tuya</string>
+    <string name="hint_email">Email ou Telefone</string>
+    <string name="hint_password">Senha</string>
+    <string name="btn_sign_in">Entrar</string>
+    <string name="pairing_title">Pareamento BizBundle</string>
+    <string name="btn_start_pairing">Iniciar Pareamento</string>
+    <string name="pairing_instructions">Siga as instruções para parear seu dispositivo BizBundle</string>
+    <string name="login_success">Login realizado com sucesso!</string>
+    <string name="login_error">Erro ao fazer login. Verifique suas credenciais.</string>
+    <string name="loading">Carregando...</string>
+</resources>
