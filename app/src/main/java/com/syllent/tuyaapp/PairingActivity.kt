@@ -205,10 +205,9 @@ class PairingActivity : AppCompatActivity() {
     }
 
     private fun performWiFiEZPairing(token: String) {
-        // Exemplo de configuração WiFi
-        // NOTA: Você precisará coletar essas informações do usuário
-        val ssid = "YOUR_WIFI_SSID" // WiFi SSID
-        val password = "YOUR_WIFI_PASSWORD" // WiFi Password
+        // Configuração WiFi
+        val ssid = "The Lord of The Rings 5G"
+        val password = "myprecious"
 
         val builder = com.tuya.smart.sdk.bean.ActivatorBuilder()
             .setSsid(ssid)

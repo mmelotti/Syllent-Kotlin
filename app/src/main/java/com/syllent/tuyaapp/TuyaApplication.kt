@@ -9,12 +9,10 @@ class TuyaApplication : Application() {
         super.onCreate()
 
         // Inicializar o SDK da Tuya
-        // IMPORTANTE: Substitua APP_KEY e APP_SECRET pelas suas credenciais da Tuya
-        // Você pode obter essas credenciais no console da Tuya IoT Platform
         TuyaHomeSdk.init(
             this,
-            "YOUR_APP_KEY",      // Substitua pela sua App Key
-            "YOUR_APP_SECRET",   // Substitua pela sua App Secret
+            "puctaw54epemuetxm4j5",                    // App Key
+            "ghfuvprrq5f39rwwcr4jhetgqgsxuusg",        // App Secret
             ""
         )
 
