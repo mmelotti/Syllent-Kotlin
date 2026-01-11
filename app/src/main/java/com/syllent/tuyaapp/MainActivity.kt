@@ -6,7 +6,7 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
-import com.tuya.smart.home.sdk.TuyaHomeSdk
+import com.thingclips.smart.home.sdk.ThingHomeSdk
 
 class MainActivity : AppCompatActivity() {
 
@@ -54,7 +54,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun checkLoginStatus() {
         if (isUserLoggedIn()) {
-            val user = TuyaHomeSdk.getUserInstance()?.user
+            val user = ThingHomeSdk.getUserInstance()?.user
             statusText.text = "Usuário logado: ${user?.username ?: "Desconhecido"}"
             btnLogin.text = "Logout"
         } else {
@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun isUserLoggedIn(): Boolean {
-        return TuyaHomeSdk.getUserInstance()?.user != null
+        return ThingHomeSdk.getUserInstance()?.user != null
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

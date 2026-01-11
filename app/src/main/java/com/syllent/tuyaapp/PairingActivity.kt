@@ -13,14 +13,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
-import com.tuya.smart.home.sdk.TuyaHomeSdk
-import com.tuya.smart.home.sdk.bean.HomeBean
-import com.tuya.smart.home.sdk.callback.ITuyaHomeResultCallback
-import com.tuya.smart.sdk.api.IResultCallback
-import com.tuya.smart.sdk.api.ITuyaActivator
-import com.tuya.smart.sdk.api.ITuyaActivatorGetToken
-import com.tuya.smart.sdk.bean.DeviceBean
-import com.tuya.smart.sdk.enums.ActivatorModelEnum
+import com.thingclips.smart.home.sdk.ThingHomeSdk
+import com.thingclips.smart.home.sdk.bean.HomeBean
+import com.thingclips.smart.sdk.bean.DeviceBean
+import com.thingclips.smart.sdk.api.IResultCallback
+import com.thingclips.smart.home.sdk.callback.IThingGetHomeListCallback
+import com.thingclips.smart.home.sdk.callback.IThingHomeResultCallback
+
+
+
 
 class PairingActivity : AppCompatActivity() {
 
@@ -30,7 +31,7 @@ class PairingActivity : AppCompatActivity() {
     private lateinit var progressBar: ProgressBar
 
     private var homeId: Long = 0L
-    private var activator: ITuyaActivator? = null
+    //private var activator: ITuyaActivator? = null
 
     companion object {
         private const val REQUEST_PERMISSIONS = 200
@@ -74,7 +75,7 @@ class PairingActivity : AppCompatActivity() {
         progressBar = findViewById(R.id.progressBar)
 
         btnStartPairing.setOnClickListener {
-            startPairingProcess()
+            //startPairingProcess()
         }
     }
 
@@ -97,41 +98,42 @@ class PairingActivity : AppCompatActivity() {
         showLoading(true)
         statusText.text = "Verificando informações da casa..."
 
-        TuyaHomeSdk.getHomeManagerInstance().queryHomeList(object : ITuyaHomeResultCallback {
-            override fun onSuccess(homes: List<HomeBean>?) {
-                runOnUiThread {
-                    if (!homes.isNullOrEmpty()) {
-                        homeId = homes[0].homeId
-                        statusText.text = "Casa encontrada: ${homes[0].name}"
-                        showLoading(false)
-                    } else {
+        ThingHomeSdk.getHomeManagerInstance().queryHomeList(
+            object : IThingGetHomeListCallback {
+                override fun onSuccess(homeBeans: MutableList<HomeBean>?) {
+                    runOnUiThread {
+                        if (!homeBeans.isNullOrEmpty()) {
+                            homeId = homeBeans[0].homeId
+                            statusText.text = "Casa encontrada: ${homeBeans[0].name}"
+                            showLoading(false)
+                        } else {
+                            createNewHome()
+                        }
+                    }
+                }
+
+                override fun onError(errorCode: String?, errorMsg: String?) {
+                    runOnUiThread {
+                        statusText.text = "Erro ao buscar casa: $errorMsg"
                         createNewHome()
                     }
                 }
             }
-
-            override fun onError(errorCode: String?, errorMsg: String?) {
-                runOnUiThread {
-                    statusText.text = "Erro ao buscar casa: $errorMsg"
-                    createNewHome()
-                }
-            }
-        })
+        )
     }
-
     private fun createNewHome() {
         statusText.text = "Criando nova casa..."
 
-        TuyaHomeSdk.getHomeManagerInstance().createHome(
+        ThingHomeSdk.getHomeManagerInstance().createHome(
             "Minha Casa",
             0.0, // longitude
             0.0, // latitude
-            "",
-            listOf(),
-            object : ITuyaHomeResultCallback {
-                override fun onSuccess(home: HomeBean?) {
+            "",  // geoName
+            mutableListOf(),
+            object : IThingHomeResultCallback {
+                override fun onSuccess(homeBean: HomeBean?) {
                     runOnUiThread {
-                        home?.let {
+                        homeBean?.let {
                             homeId = it.homeId
                             statusText.text = "Casa criada: ${it.name}"
                             showLoading(false)
@@ -149,16 +151,16 @@ class PairingActivity : AppCompatActivity() {
         )
     }
 
-    private fun startPairingProcess() {
+    /*private fun startPairingProcess() {
         if (homeId == 0L) {
             Toast.makeText(this, "Erro: Casa não configurada", Toast.LENGTH_SHORT).show()
             return
         }
 
         showPairingModeDialog()
-    }
+    }*/
 
-    private fun showPairingModeDialog() {
+    /*private fun showPairingModeDialog() {
         val options = arrayOf(
             "Modo WiFi (EZ Mode)",
             "Modo WiFi (AP Mode)",
@@ -175,14 +177,14 @@ class PairingActivity : AppCompatActivity() {
                 }
             }
             .show()
-    }
+    }*/
 
-    private fun startWiFiEZMode() {
+    /*private fun startWiFiEZMode() {
         showLoading(true)
         statusText.text = "Obtendo token de pareamento..."
 
         // Obter token de pareamento
-        TuyaHomeSdk.getActivatorInstance().getActivatorToken(
+        ThingHomeSdk.getActivatorInstance().getActivatorToken(
             homeId,
             object : ITuyaActivatorGetToken {
                 override fun onSuccess(token: String?) {
@@ -202,9 +204,9 @@ class PairingActivity : AppCompatActivity() {
                 }
             }
         )
-    }
+    }*/
 
-    private fun performWiFiEZPairing(token: String) {
+    /*private fun performWiFiEZPairing(token: String) {
         // Configuração WiFi
         val ssid = "The Lord of The Rings 5G"
         val password = "myprecious"
@@ -256,7 +258,7 @@ class PairingActivity : AppCompatActivity() {
 
         activator = TuyaHomeSdk.getActivatorInstance().newMultiActivator(builder)
         activator?.start()
-    }
+    }*/
 
     private fun startWiFiAPMode() {
         Toast.makeText(this, "Modo AP WiFi - Em desenvolvimento", Toast.LENGTH_SHORT).show()
@@ -275,8 +277,7 @@ class PairingActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        activator?.stop()
-        activator?.onDestroy()
+
     }
 
     override fun onRequestPermissionsResult(

@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId = "com.syllent.tuyaapp"
-        minSdk = 21
+        minSdk = 23
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
@@ -17,8 +17,18 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
         }
+    }
+
+    packagingOptions {
+        jniLibs {
+            //pickFirsts.add("lib/arm64-v8a/libc++_shared.so")
+            //pickFirsts.add("lib/armeabi-v7a/libc++_shared.so")
+            useLegacyPackaging = true 
+            pickFirsts.add("**/*.so")
+        }
+        
     }
 
     buildTypes {
@@ -54,8 +64,14 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.8.2")
 
     // Tuya Smart Home SDK
-    implementation("com.tuya.smart:tuyasmart:5.6.0")
-    implementation("com.tuya.smart:tuyasmart-bizbundle-activate:5.6.0")
+    implementation("com.thingclips.smart:thingsmart:5.8.0")
+
+//implementation("com.tuya.smart:tuyasmart-bizbundle-device_activator:3.34.5-11")
+
+implementation(platform("com.thingclips.smart:thingsmart-BizBundlesBom:5.8.0"))
+
+    implementation ("com.alibaba:fastjson:1.2.83") // or latest 1.x version
+
 
     // Networking
     implementation("com.squareup.okhttp3:okhttp:4.12.0")

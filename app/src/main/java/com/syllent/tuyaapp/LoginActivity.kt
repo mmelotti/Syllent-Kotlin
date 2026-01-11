@@ -8,9 +8,13 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
-import com.tuya.smart.android.user.api.ILoginCallback
-import com.tuya.smart.home.sdk.TuyaHomeSdk
-import com.tuya.smart.sdk.api.IResultCallback
+import com.thingclips.smart.home.sdk.ThingHomeSdk
+import com.thingclips.smart.sdk.api.IResultCallback     // generic callback
+
+import com.thingclips.smart.android.user.api.ILoginCallback
+import com.thingclips.smart.android.user.bean.User
+
+
 
 class LoginActivity : AppCompatActivity() {
 
@@ -84,17 +88,17 @@ class LoginActivity : AppCompatActivity() {
             loginWithEmail(countryCode, emailOrPhone, password)
         } else {
             // Login com telefone
-            loginWithPhone(countryCode, emailOrPhone, password)
+            //loginWithPhone(countryCode, emailOrPhone, password)
         }
     }
 
     private fun loginWithEmail(countryCode: String, email: String, password: String) {
-        TuyaHomeSdk.getUserInstance().loginWithEmail(
+        ThingHomeSdk.getUserInstance().loginWithEmail(
             countryCode,
             email,
             password,
             object : ILoginCallback {
-                override fun onSuccess(user: com.tuya.smart.sdk.bean.User?) {
+                override fun onSuccess(user: User?) {
                     runOnUiThread {
                         showLoading(false)
                         Toast.makeText(
@@ -102,8 +106,6 @@ class LoginActivity : AppCompatActivity() {
                             getString(R.string.login_success),
                             Toast.LENGTH_LONG
                         ).show()
-
-                        // Retorna para a MainActivity
                         setResult(RESULT_OK)
                         finish()
                     }
@@ -124,41 +126,6 @@ class LoginActivity : AppCompatActivity() {
         )
     }
 
-    private fun loginWithPhone(countryCode: String, phone: String, password: String) {
-        TuyaHomeSdk.getUserInstance().loginWithPhonePassword(
-            countryCode,
-            phone,
-            password,
-            object : ILoginCallback {
-                override fun onSuccess(user: com.tuya.smart.sdk.bean.User?) {
-                    runOnUiThread {
-                        showLoading(false)
-                        Toast.makeText(
-                            this@LoginActivity,
-                            getString(R.string.login_success),
-                            Toast.LENGTH_LONG
-                        ).show()
-
-                        // Retorna para a MainActivity
-                        setResult(RESULT_OK)
-                        finish()
-                    }
-                }
-
-                override fun onError(code: String?, error: String?) {
-                    runOnUiThread {
-                        showLoading(false)
-                        errorText.text = "Erro: ${error ?: "Falha ao fazer login"}"
-                        Toast.makeText(
-                            this@LoginActivity,
-                            getString(R.string.login_error),
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
-                }
-            }
-        )
-    }
 
     private fun isEmail(input: String): Boolean {
         return input.contains("@")
